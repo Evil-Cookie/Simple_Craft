@@ -1,0 +1,8 @@
+/Users/nikitamozhaev/PycharmProjects/simlecraft/target/x86_64-pc-windows-gnu/release/build/percent-encoding/951d8cdb3555362d/out/percent_encoding-951d8cdb3555362d.d: /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/percent-encoding-2.3.2/src/lib.rs /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/percent-encoding-2.3.2/src/ascii_set.rs
+
+/Users/nikitamozhaev/PycharmProjects/simlecraft/target/x86_64-pc-windows-gnu/release/build/percent-encoding/951d8cdb3555362d/out/libpercent_encoding-951d8cdb3555362d.rlib: /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/percent-encoding-2.3.2/src/lib.rs /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/percent-encoding-2.3.2/src/ascii_set.rs
+
+/Users/nikitamozhaev/PycharmProjects/simlecraft/target/x86_64-pc-windows-gnu/release/build/percent-encoding/951d8cdb3555362d/out/libpercent_encoding-951d8cdb3555362d.rmeta: /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/percent-encoding-2.3.2/src/lib.rs /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/percent-encoding-2.3.2/src/ascii_set.rs
+
+/Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/percent-encoding-2.3.2/src/lib.rs:
+/Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/percent-encoding-2.3.2/src/ascii_set.rs:

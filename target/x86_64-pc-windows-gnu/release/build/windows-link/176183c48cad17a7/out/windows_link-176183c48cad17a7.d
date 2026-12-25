@@ -1,0 +1,8 @@
+/Users/nikitamozhaev/PycharmProjects/simlecraft/target/x86_64-pc-windows-gnu/release/build/windows-link/176183c48cad17a7/out/windows_link-176183c48cad17a7.d: /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-link-0.2.1/src/lib.rs /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-link-0.2.1/src/../readme.md
+
+/Users/nikitamozhaev/PycharmProjects/simlecraft/target/x86_64-pc-windows-gnu/release/build/windows-link/176183c48cad17a7/out/libwindows_link-176183c48cad17a7.rlib: /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-link-0.2.1/src/lib.rs /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-link-0.2.1/src/../readme.md
+
+/Users/nikitamozhaev/PycharmProjects/simlecraft/target/x86_64-pc-windows-gnu/release/build/windows-link/176183c48cad17a7/out/libwindows_link-176183c48cad17a7.rmeta: /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-link-0.2.1/src/lib.rs /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-link-0.2.1/src/../readme.md
+
+/Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-link-0.2.1/src/lib.rs:
+/Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/windows-link-0.2.1/src/../readme.md:

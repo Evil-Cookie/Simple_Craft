@@ -1,0 +1,8 @@
+/Users/nikitamozhaev/PycharmProjects/simlecraft/target/aarch64-apple-darwin/release/build/universal-hash/2e7b7eae6b9b9ebf/out/universal_hash-2e7b7eae6b9b9ebf.d: /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/universal-hash-0.6.1/src/lib.rs /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/universal-hash-0.6.1/src/../README.md
+
+/Users/nikitamozhaev/PycharmProjects/simlecraft/target/aarch64-apple-darwin/release/build/universal-hash/2e7b7eae6b9b9ebf/out/libuniversal_hash-2e7b7eae6b9b9ebf.rlib: /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/universal-hash-0.6.1/src/lib.rs /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/universal-hash-0.6.1/src/../README.md
+
+/Users/nikitamozhaev/PycharmProjects/simlecraft/target/aarch64-apple-darwin/release/build/universal-hash/2e7b7eae6b9b9ebf/out/libuniversal_hash-2e7b7eae6b9b9ebf.rmeta: /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/universal-hash-0.6.1/src/lib.rs /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/universal-hash-0.6.1/src/../README.md
+
+/Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/universal-hash-0.6.1/src/lib.rs:
+/Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/universal-hash-0.6.1/src/../README.md:

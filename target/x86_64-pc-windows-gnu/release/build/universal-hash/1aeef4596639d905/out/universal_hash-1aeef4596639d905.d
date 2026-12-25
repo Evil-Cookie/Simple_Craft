@@ -1,0 +1,8 @@
+/Users/nikitamozhaev/PycharmProjects/simlecraft/target/x86_64-pc-windows-gnu/release/build/universal-hash/1aeef4596639d905/out/universal_hash-1aeef4596639d905.d: /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/universal-hash-0.6.1/src/lib.rs /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/universal-hash-0.6.1/src/../README.md
+
+/Users/nikitamozhaev/PycharmProjects/simlecraft/target/x86_64-pc-windows-gnu/release/build/universal-hash/1aeef4596639d905/out/libuniversal_hash-1aeef4596639d905.rlib: /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/universal-hash-0.6.1/src/lib.rs /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/universal-hash-0.6.1/src/../README.md
+
+/Users/nikitamozhaev/PycharmProjects/simlecraft/target/x86_64-pc-windows-gnu/release/build/universal-hash/1aeef4596639d905/out/libuniversal_hash-1aeef4596639d905.rmeta: /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/universal-hash-0.6.1/src/lib.rs /Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/universal-hash-0.6.1/src/../README.md
+
+/Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/universal-hash-0.6.1/src/lib.rs:
+/Users/nikitamozhaev/PycharmProjects/simlecraft/.build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/universal-hash-0.6.1/src/../README.md:

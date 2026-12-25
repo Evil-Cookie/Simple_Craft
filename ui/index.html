@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simlecraft — Игра по сети</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="/mark.svg" width="36" height="36" alt="">Simlecraft</div>
+    <button id="quit">Выйти <svg viewBox="0 0 24 24"><path d="M11 3H4v18h7M9 12h12m-5-5 5 5-5 5"/></svg></button>
+  </header>
+  <main>
+    <section class="banner">
+      <div>
+        <span class="game">Minecraft Java Edition</span>
+        <h1>Игра по сети</h1>
+        <p id="subtitle">Откройте свой мир друзьям<br>или войдите по приглашению.</p>
+      </div>
+      <svg id="map" viewBox="0 0 500 238" aria-hidden="true"></svg>
+    </section>
+    <section id="setup">
+      <nav aria-label="Режим">
+        <button id="hostTab" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10"/></svg>Открыть мир</button>
+        <button id="joinTab" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 15l6-6M7 10l-3 3a5 5 0 0 0 7 7l3-3m-4-10 3-3a5 5 0 0 1 7 7l-3 3"/></svg>Подключиться</button>
+      </nav>
+      <form id="hostForm">
+        <div>
+          <label for="port">Порт мира</label>
+          <div class="line"><input id="port" type="number" min="1024" max="65535" required placeholder="Например, 52143">
+            <button type="button" id="find">Найти порт</button>
+          </div>
+          <button class="primary" type="submit">Создать приглашение <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <ol>
+          <li>В мире нажмите <kbd>Esc</kbd> и выберите «Открыть для сети».</li>
+          <li>Запустите мир для сети и введите порт из чата Minecraft.</li>
+          <li>Отправьте код друзьям, у которых установлен Simlecraft.</li>
+        </ol>
+      </form>
+      <form id="joinForm" hidden>
+        <div>
+          <label for="code">Код приглашения</label>
+          <input id="code" required maxlength="1024" autocomplete="off" spellcheck="false" placeholder="Вставьте код от хозяина мира">
+          <button class="primary" type="submit">Подключиться к миру <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <ol>
+          <li>Попросите у хозяина код и вставьте его в поле.</li>
+          <li>Скопируйте адрес после подключения.</li>
+          <li>В Minecraft откройте «Сетевая игра» → «Прямое подключение» и вставьте адрес.</li>
+        </ol>
+      </form>
+      <p class="notice" id="error" role="alert" hidden></p>
+    </section>
+    <section id="session" hidden>
+      <div class="bar"><strong id="status" role="status"></strong><button id="stop">Отключиться</button></div>
+      <div id="connected" hidden>
+        <label id="shareLabel" for="share"></label>
+        <div class="line"><input id="share" readonly spellcheck="false"><button class="primary" id="copy">Копировать</button></div>
+        <p id="hint"></p>
+        <div id="routes"></div>
+      </div>
+    </section>
+    <footer><span id="foot">Держите вкладку открытой во время игры.</span><span>v0.1.0</span></footer>
+  </main>
+</body>
+</html>
