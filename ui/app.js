@@ -128,7 +128,7 @@ function finish(message) {
   done = true;
   feed.abort();
   $("quit").hidden = true;
-  $("foot").textContent = "Эту вкладку можно закрыть.";
+  $("foot").textContent = "Это окно можно закрыть.";
   render({state:"closed",message});
 }
 async function follow() {

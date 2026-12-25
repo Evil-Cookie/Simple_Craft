@@ -1,0 +1,47 @@
+name: Test and package
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal --component rustfmt
+      - run: rustup default stable
+      - run: cargo fmt --check
+      - run: cargo test --release --locked
+      - name: macOS universal package
+        if: runner.os == 'macOS'
+        run: |
+          rustup target add x86_64-apple-darwin aarch64-apple-darwin
+          bash packaging/macos.sh
+          cd dist
+          shasum -a 256 ./*.pkg > SHA256SUMS
+      - name: Windows x64 installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install nsis -y --no-progress
+          ./packaging/windows.ps1
+          Set-Location dist
+          Get-ChildItem *.exe | ForEach-Object {
+            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
+            "$hash  $($_.Name)"
+          } | Set-Content -Encoding ascii SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Simlecraft-${{ runner.os }}
+          path: dist/
+          if-no-files-found: error

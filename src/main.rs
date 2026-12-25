@@ -1,5 +1,7 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 
+#[cfg(any(target_os = "macos", target_os = "windows"))]
+mod desktop;
 mod minecraft;
 mod tunnel;
 
@@ -15,7 +17,6 @@ use futures_util::stream;
 use serde_json::{Value, json};
 use std::{
     convert::Infallible,
-    process::Command,
     sync::{Arc, Mutex},
     time::{Duration, Instant},
 };
@@ -123,28 +124,8 @@ async fn command(
     StatusCode::NO_CONTENT.into_response()
 }
 
-fn open_browser(url: &str) -> std::io::Result<()> {
-    #[cfg(target_os = "macos")]
-    let mut command = Command::new("open");
-    #[cfg(target_os = "windows")]
-    let mut command = {
-        use std::os::windows::process::CommandExt;
-        let mut c = Command::new("rundll32.exe");
-        c.creation_flags(0x08000000)
-            .arg("url.dll,FileProtocolHandler");
-        c
-    };
-    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
-    let mut command = Command::new("xdg-open");
-    let mut browser = command.arg(url).spawn()?;
-    std::thread::spawn(move || {
-        let _ = browser.wait();
-    });
-    Ok(())
-}
-
 #[tokio::main]
-async fn main() -> std::io::Result<()> {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let listener = TcpListener::bind((minecraft::LOCAL, 0)).await?;
     let origin = format!("http://{}", listener.local_addr()?);
     let token = format!("{:032x}", rand::random::<u128>());
@@ -176,24 +157,49 @@ async fn main() -> std::io::Result<()> {
         .route("/api",post(command))
         .layer(DefaultBodyLimit::max(2048))
         .with_state(app.clone());
-    if std::env::args().any(|a| a == "--no-browser") {
-        println!("{url}");
-    } else {
-        open_browser(&url)?;
+    let headless = std::env::args().any(|a| a == "--no-browser");
+    let server = {
+        let app = app.clone();
+        tokio::spawn(async move {
+            let result = axum::serve(listener, ui).await;
+            app.quit.notify_one();
+            result
+        })
+    };
+
+    #[cfg(any(target_os = "macos", target_os = "windows"))]
+    if !headless {
+        let result = desktop::run(app.clone(), url);
+        app.control.lock().unwrap().reset();
+        // Let iroh send the connection close frames before dropping the runtime.
+        sleep(Duration::from_millis(250)).await;
+        if server.is_finished() {
+            server.await??;
+        }
+        return result;
     }
-    let shutdown = async {
-        loop {
-            tokio::select! {
-                _ = app.quit.notified() => {sleep(Duration::from_millis(200)).await;break;}
-                _ = sleep(Duration::from_secs(2)) => {
-                    if app.control.lock().unwrap().last_view.elapsed() > Duration::from_secs(45) {break;}
+
+    if headless {
+        println!("{url}");
+    }
+    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
+    if !headless {
+        std::process::Command::new("xdg-open").arg(&url).spawn()?;
+    }
+    loop {
+        tokio::select! {
+            _ = app.quit.notified() => break,
+            _ = sleep(Duration::from_secs(2)) => {
+                if app.control.lock().unwrap().last_view.elapsed() > Duration::from_secs(45) {
+                    break;
                 }
             }
         }
-        app.control.lock().unwrap().reset();
-    };
-    tokio::select! {
-        result = async {axum::serve(listener,ui).await} => result,
-        _ = shutdown => Ok(()),
     }
+    app.control.lock().unwrap().reset();
+    sleep(Duration::from_millis(250)).await;
+    if server.is_finished() {
+        server.await??;
+    }
+    Ok(())
 }

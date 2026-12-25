@@ -8,7 +8,7 @@
 cargo run --locked --release
 ```
 
-Проект не требует Node.js для сборки. Rust встраивает HTML, CSS, JS, SVG и шрифт из `ui/` в исполняемый файл. После изменения интерфейса пересоберите приложение. Для запуска без автоматического открытия браузера выполните `cargo run --locked --release -- --no-browser`. Ссылка в терминале содержит временный токен управления.
+Проект не требует Node.js для сборки. Rust встраивает HTML, CSS, JS, SVG и шрифт из `ui/` в исполняемый файл. После изменения интерфейса пересоберите приложение. Для запуска без графического окна выполните `cargo run --locked --release -- --no-browser`. Ссылка в терминале содержит временный токен управления.
 
 ## Проверки перед изменением
 
@@ -42,7 +42,7 @@ cd dist
 shasum -a 256 ./*.pkg
 ```
 
-Сценарий собирает обе архитектуры, объединяет их через lipo, проверяет Info.plist, ставит локальную подпись ad hoc и упаковывает приложение через productbuild. Пакет устанавливает приложение в `/Applications`. Для публичного релиза с проверенным издателем нужны сертификаты Developer ID и нотариализация.
+Сценарий собирает обе архитектуры, объединяет их через lipo, проверяет Info.plist, ставит локальную подпись ad hoc и упаковывает приложение через pkgbuild и productbuild. Параметр BundleIsRelocatable отключён, чтобы старая сборка в target не перехватила обновление. Пакет устанавливает приложение в `/Applications`. Для публичного релиза с проверенным издателем нужны сертификаты Developer ID и нотариализация.
 
 ### Windows x64
 
@@ -61,12 +61,10 @@ Get-FileHash dist/*.exe -Algorithm SHA256
 
 ```sh
 rustup target add x86_64-pc-windows-gnu
-export CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER=x86_64-w64-mingw32-gcc
-cargo build --locked --release --target x86_64-pc-windows-gnu
-mkdir -p dist
-python3 packaging/notices.py x86_64-pc-windows-gnu > target/ThirdParty.txt
-makensis -DBIN=../target/x86_64-pc-windows-gnu/release/simlecraft.exe packaging/windows.nsi
+bash packaging/windows-gnu.sh
 ```
+
+Для MinGW сценарий добавляет в установщик WebView2Loader.dll из зафиксированной Cargo-зависимости webview2-com-sys. Сборка MSVC использует статическую библиотеку. Обеим версиям требуется [WebView2 Runtime](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution).
 
 ### GitHub Actions
 
@@ -74,6 +72,7 @@ makensis -DBIN=../target/x86_64-pc-windows-gnu/release/simlecraft.exe packaging/
 
 ## Структура
 
+- `src/desktop.rs` создаёт системное окно Tao, встроенную панель Wry и меню macOS.
 - `src/main.rs` управляет локальной панелью и временем жизни сессии.
 - `src/minecraft.rs` ищет LAN-объявления и проверяет ответ игрового порта.
 - `src/tunnel.rs` устанавливает соединение, проверяет код, пересылает байты и собирает данные о маршруте.

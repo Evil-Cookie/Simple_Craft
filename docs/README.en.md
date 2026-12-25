@@ -4,7 +4,7 @@
 
 Invite friends to a Minecraft Java Edition LAN world over the internet. This preview supports Windows x64 and macOS on Intel and Apple Silicon. Both the host and each guest install Simlecraft. No Minecraft mod or manual router configuration is required. Bedrock Edition is unsupported.
 
-1. Install the Windows EXE or macOS PKG. Open Simlecraft from Start or Applications. Keep the local browser tab open while playing.
+1. Install the Windows EXE or macOS PKG. Open Simlecraft from Start or Applications. Version 0.2.0 opens in a dedicated window. You can minimize it while playing. Closing it ends the session. Windows requires the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
 2. **Host** — Open a single-player world. Select **Esc → Open to LAN → Start LAN World**. In the Russian-language panel, enter the port shown in chat under **Порт мира**. Select **Создать приглашение** and share the code privately.
 3. **Guest** — Choose **Подключиться**, paste the invitation, and click **Подключиться к миру**. Copy your local address into **Multiplayer → Direct Connection** in Minecraft Java.
 4. **Host** — Select **Закрыть доступ** to revoke the invite and disconnect guests. Leave the world to stop Minecraft's own LAN server. **Выйти** closes Simlecraft.
